@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+
+    <body>
+        <script>
+          console.log(typeof true);
+          console.log(3>5);
+
+          if(true){
+            console.log('hello');
+          }else{
+            console.log('use');
+          }
+
+          const age=12;
+          if(age>=18){
+            console.log('You can drive');
+          }else{
+            console.log("You can't drive");
+          }
+
+          //truthy and falsy values
+          //falsy values are 0,false,NaN,undefined,null
+          if(5){
+            console.log('truthy');
+          }
+          if(0){
+            console.log('false');
+
+          }
+
+          const cartQuantity=5;
+          if(cartQuantity){
+            console.log('cart has product');
+          }
+          console.log(!0);
+          console.log('text'/5);  //NaN
+          let variable;
+          console.log(variable);  //undefined
+
+
+
+          //ternary operator
+          const res=true?'truthy':'falsy';
+          console.log(res);
+
+          //guard operator &&
+          const message=false&&'hello';
+          console.log(message);
+
+          //default operator ||
+          const currency='EUR'||'USD';
+          console.log(currency);
+
+        </script>
+    </body>
+</html>
