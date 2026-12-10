@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <script>
+            const randomNumber=Math.random();
+						/*
+						if(randomNumber<0.5){
+							console.log('heads');
+						}else{
+							console.log('tails');
+						}
+							*/
+						let result='';
+						if(randomNumber<0.5){
+							result='heads';
+						}else{
+							result='tails';
+						}
+
+						const guess='heads';
+						console.log(result);
+
+						if(guess===result){
+							console.log('You win');
+						}else{
+							console.log('You lost');
+						}
+
+						console.log(guess===result?'You win':'You lost');
+        </script>
+    </body>
+</html>
