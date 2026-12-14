@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>07-Exercise</title>
+  </head>
+  <body>
+    <script>
+      function greet(name){
+        if(name===undefined){
+          console.log("hiii theree!!!!");
+      	}else{
+        	console.log(`helloooo!!!  ${name}`);
+        }
+                
+      }
+      greet('Ojasvi');
+      greet('Nehant');
+      greet();
+
+
+
+			function convertToFahrenheit(celsius){
+				let fahrenheit=celsius*(9/5)+32;
+				return fahrenheit;
+
+			}
+			console.log(convertToFahrenheit(27));
+
+
+
+
+			function convertToCelsius(fahrenheit){
+				let celsius=(fahrenheit-32)*5/9;
+				return celsius;
+
+			}
+			console.log(convertToCelsius(86));
+
+
+
+
+			function convertTemprature(degrees,unit){
+				if(unit==='C'){
+					let result=convertToFahrenheit(degrees);
+					//console.log(`${convertToFahrenheit(degrees)}F`);
+					return result+'F';
+				}else{
+					let result=convertToCelsius(degrees);
+					//console.log(`${convertToCelsius(degrees)}C`);
+					return result+'C';
+				}
+			}
+			console.log(convertTemprature(25,'C'));
+			console.log(convertTemprature(86,'F'));
+
+
+
+
+			function convertLength(length,from,to){
+				if(from==='miles' && to==='km'){
+					let ans=length*1.6;
+					console.log(`${ans}km`);
+				}
+				else if(from==='km' && to==='miles'){
+					let ans=length/1.6;
+					console.log(`${ans}miles`);
+				}
+				else if(from==='km' && to==='km'){
+					console.log(`${length}km`);
+				}
+				else if(from==='miles' && to==='ft'){
+					let result=length*5280;
+					console.log(`${result}ft`);
+				}
+				else if(from==='km' && to==='ft'){
+					let ans=length*3281;
+					console.log(`${ans}ft`);
+				}else{
+					console.log("Invalid Unit");
+				}
+			}
+			convertLength(50,'miles','km');
+			convertLength(32,'km','miles');
+			convertLength(50,'km','km');
+			convertLength(5,'miles','ft');
+			convertLength(5,'km','ft');
+
+
+			fucntion
+      </script>
+    </body>
+</html>
