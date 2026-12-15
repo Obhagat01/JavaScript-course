@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <title>Objects</title>
+  </head>
+  <body>
+    <script>
+      const product={
+        name :'socks',
+        price:1000
+      };
+      console.log(product);
+      console.log(product.name);
+      console.log(product.price);
+      product.name='cotton socks';
+      product.newProperty=true;
+      console.log(product);
+
+      delete product.newProperty;
+      console.log(product);
+      console.log(product[name]); //it's lets us use properties that don't work with dot notation
+
+      const product2={
+        name:'shirt',
+        'delivery-time':'1 day',
+				rating:{
+					stars:45,
+					count:87
+				},
+				fun :function function1(){
+					console.log('function inside object');
+				}
+      };
+			console.log(product2.rating.count);
+			product2.fun();
+			//function inside object is method
+			//examples are:-console.log() and Math.random()
+			console.log(typeof console);
+			console.log(typeof console.log);
+
+			//Built in JSON objects
+			console.log(JSON.stringify(product2));
+			console.log(typeof JSON.stringify(product2));
+
+			//now converting back to the javascript object 
+			const jsonString=JSON.stringify(product2);
+			console.log(JSON.parse(jsonString));
+
+
+			console.log('hello'.length);
+			console.log('hello'.toUpperCase);
+      //we can also do the work with
+      3.0.toString();
+      true.toString();
+
+
+
+      //Objects are reference
+      const object1={
+        message:'hello'
+      };
+
+      const object2=object1;
+      object1.message="Placed at Cognizant!!";
+      console.log(object1);
+      console.log(object2);
+
+
+      const object3={
+        message:"Placed at Cognizant!!"
+      };
+      console.log(object1===object3); //because the objects are reference
+       console.log(object1===object2);
+
+
+      //Shortcuts for the objects
+      //destructing
+      const object4={
+        message:"Placed at Cognizant!!",
+        price:799
+      };
+      //const message=object4.message;
+      const{message,price}=object4;
+      console.log(message);
+      console.log(price);
+
+      //Shorthand Property
+      const object5={
+        //message:message
+        message,
+        /*
+        method:function function1(){
+          console.log("method");
+        }
+        */
+       //shortcut for above code
+       method(){
+        console.log('method');
+       }
+      };
+      console.log(object5);
+       
+    </script>
+  </body>
+</html>
