@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>DOM</title>
+	</head>
+	<body>
+		<button>head</button>
+		//to access the second button add the class attribute
+		<button class="js-button">second</button>
+		<script>
+			//Document object model is just another built-in object
+			//document.body.innerHTML='hello';	 --this removes everything from the webpage with text hello
+			/*
+			console.log(document.title);
+			document.title="Good job!!"
+
+			console.log(document.body);
+			console.log(typeof document.body);
+
+			console.log(document.body.innerHTML);  //this control all the html inside the body
+			//document.body.innerHTML='<button>Good jobb!!</button>';
+			*/
+
+			//method
+			console.log(document.querySelector('button'));
+			console.log(document.querySelector('button').innerHTML);
+			document.querySelector('button').innerHTML='changed';
+			console.log(document.querySelector('.js-button'));
+
+		</script>
+	</body>
+</html>
