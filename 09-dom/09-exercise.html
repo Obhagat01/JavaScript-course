@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+  </head>
+	<body>
+		<button>9a</button>
+
+		<button class=
+			"js-b-button"
+		>9b</button>
+
+		<button onclick="
+			document.querySelector('.js-choice').innerHTML=
+			'You choose:Heads';
+		">heads</button>
+
+		<button onclick="
+			document.querySelector('.js-choice').innerHTML=
+				'You choose:tails';
+		">tails</button>
+
+		<p class="js-choice"></p>
+
+		<br>
+		<input placeholder="Name" class="js-name"
+		onkeydown="handleKeydown(event);"
+		>
+		<button onclick="
+			nameGreeting();
+		">Submit</button>
+
+		<p class="js-type-name"></p>
+
+		<br>
+		<input placeholder="Type Something" class="js-type"
+			 onkeyup="
+				const inputElement=document.querySelector('.js-type');
+				document.querySelector('.js-result').innerHTML=inputElement.value;
+			">
+		<p class="js-result"></p>
+
+		<script>
+		
+			console.log(document.querySelector('button'));
+			document.querySelector('.js-b-button').innerHTML='9b Done!!';
+
+			
+
+			function handleKeydown(event){
+				if(event.key==='Enter'){
+					nameGreeting();
+				}
+			}
+
+			function nameGreeting(){
+				const inputElement=document.querySelector('.js-name');
+				let name=inputElement.value;
+
+				document.querySelector('.js-type-name').innerHTML=`Your name is :${name}`;
+			}
+
+		</script>
+	</body>
+</html>

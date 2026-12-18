@@ -6,11 +6,42 @@
 	<body>
 		<p>YouTube Subscribe button</p>
 		<button onclick="
-			Subscribe();
+			subscribe();
 		" class="js-subscribe-button">Subscribe</button>
+
+		<p>Amazon Shipping  Calculator</p>
+		<input placeholder="Cost Of Order" class ="js-cost-input" 
+		onkeydown="
+			handleCostKeydown(event);
+		">
+		<button onclick="
+			calculateTotal();
+		">Calculate</button>
+		
+		<p class="js-total-cost"></p>
+		
+
 		<script>
 
-			function Subscribe(){
+
+			function handleCostKeydown(event){
+				console.log(event.key);
+				if(event.key==='Enter'){
+					calculateTotal();
+				}
+			}
+
+			function calculateTotal(){
+				const inputElement=document.querySelector('.js-cost-input');
+				let cost=Number(inputElement.value)*100;
+				if(cost<4000){
+					cost=cost+1000;   //this is giving the string answer like for cost=25 the answer we getting is 2510 it is called as Type Coercion so we need to manually convert this into the number
+				}
+
+				document.querySelector('.js-total-cost').innerHTML=`$${cost/100}`;
+			}
+
+			function subscribe(){
 				const buttonElement=document.querySelector('.js-subscribe-button');
 				if(buttonElement.innerText==='Subscribe'){   //we use here innerText instead of innerHTML because it compares the text without considering the space 
 					buttonElement.innerHTML='Subscribed';
