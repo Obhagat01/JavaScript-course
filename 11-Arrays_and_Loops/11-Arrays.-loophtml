@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+	<head>
+
+	</head>
+	<body>
+		<script>
+			//Arrays are reference
+			const array1=[1,2,3];
+			const array2=array1;
+			array2.push(4);
+			console.log(array1);
+			console.log(array2);
+
+			//to make the copy of values of array we use .slice( ) method this variable will now point to two different array
+			const array3=array1.slice();
+			//destructuring
+			const [firsValue,secondValue]=[1,2,3];
+
+			//break:-exit a loop early
+			//continue:-skip 1 iteration
+
+			for(let i=1;i<=10;i++){
+				if(i%3===0){
+					continue;
+				}
+				console.log(i);
+				if(i===8){
+					break;
+				}
+			}
+
+			let i=1;
+			while(i<=10){
+				if(i%3===0){
+					i++;
+					continue;
+				}
+				console.log(i);
+				i++;
+			}
+
+
+		</script>
+	</body>
+</html>
