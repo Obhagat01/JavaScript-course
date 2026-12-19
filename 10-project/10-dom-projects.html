@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<style>
+
+			body{
+				font-family: Arial, Helvetica, sans-serif;
+			}
+
+			.subscribe-button{
+				border: none;
+				background-color: black;
+				color:white;
+				padding-top:10px;
+				padding-bottom: 10px;
+				padding-left: 15px;
+				padding-right: 15px;
+				font-weight: bold;
+				border-radius: 50px;
+				cursor: pointer;
+				margin-bottom: 30px;
+			}
+			.is-subscribed{
+				background-color: rgb(240, 240, 240);
+				color: black;
+			}
+
+			.cost-input{
+				font-size: 15px;
+				/*
+				padding-bottom: 10px;
+				padding-left: 10px;
+				padding-right: 10px;
+				padding-top: 10px;
+				*/
+				padding:10px;
+			}
+
+			.calculate-button{
+				font-size: 15px;
+				padding: 12px 15px ;
+				background-color: green;
+				color:white;
+				border: none;
+				cursor: pointer;
+			}
+			.js-error-message{
+				color:red;
+			}
+
+		</style>
+	</head>
+	<body>
+		<p>YouTube Subscribe button</p>
+		<button onclick="
+			subscribe();
+		" class="js-subscribe-button subscribe-button">Subscribe</button>
+
+		<p>Amazon Shipping  Calculator</p>
+		<input placeholder="Cost Of Order" class ="js-cost-input cost-input" 
+		onkeydown="
+			handleCostKeydown(event);
+		">
+		<button onclick="
+			calculateTotal();
+		" class="calculate-button">Calculate</button>
+		
+		<p class="js-total-cost"></p>
+		<p class="js-error-message"></p>
+		
+
+		<script>
+
+
+			function handleCostKeydown(event){
+				console.log(event.key);
+				if(event.key==='Enter'){
+					calculateTotal();
+				}
+			}
+
+			function calculateTotal(){
+				const inputElement=document.querySelector('.js-cost-input');
+	
+				if(Number(inputElement.value)<0){
+					document.querySelector('.js-error-message').innerHTML='Error:cost cannot be less than $0';
+					return;
+				}
+				let cost=Number(inputElement.value)*100;
+				if(cost<4000){
+					cost=cost+1000;   //this is giving the string answer like for cost=25 the answer we getting is 2510 it is called as Type Coercion so we need to manually convert this into the number
+				}
+				document.querySelector('.js-error-message').innerHTML='';
+				document.querySelector('.js-total-cost').innerHTML=`$${cost/100}`;
+			}
+
+			function subscribe(){
+				const buttonElement=document.querySelector('.js-subscribe-button');
+				if(buttonElement.innerText==='Subscribe'){   //we use here innerText instead of innerHTML because it compares the text without considering the space 
+					buttonElement.innerHTML='Subscribed';
+					buttonElement.classList.add('is-subscribed');//.classList is object and .add() is method which adds a class to an element 
+				}else{
+					buttonElement.innerHTML='Subscribe';
+					buttonElement.classList.remove('is-subscribed') //to get back to normal css
+				}
+			}
+
+		</script>
+	</body>
+</html>

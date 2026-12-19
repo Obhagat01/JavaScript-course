@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+			<style>
+				.js-amazon-button{
+					background-color: rgb(255,216,20);
+					color:black;
+					border: none;
+					border-radius: 30px;
+					padding: 10px 50px;
+					font-size: 15px;
+					margin:10px;
+				}
+
+				.js-uber-request{
+					background-color: black;
+					color:white;
+					border:none;
+					padding :10px 20px;
+					font-weight: bold;
+					border-radius: 15px;
+					margin-left:10px;
+					margin-bottom:10px;
+				}
+
+				.js-request-schedule{
+					background-color: lightgrey;
+					color:black;
+					font-weight: bold;
+					border-radius: 10px;
+					padding: 10px 20px;
+					border:none;
+					margin-right:20px;
+				}
+
+			</style>
+    </head>
+		<body>
+			<button class="js-amazon-button">Add to Cart</button>
+			<br>
+			<button class="js-uber-request">Request now</button>
+			<button class="js-request-schedule">Schedule for later</button>
+			<br>
+			<button class="js-button">Test</button>
+			<script>
+				const button=document.querySelector('.js-button');
+				console.log(button.classList.contains('js-button'));
+			</script>
+		</body>
+</html>
